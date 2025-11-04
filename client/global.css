@@ -1,0 +1,152 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 15%;
+
+    /* Wellness primary - Calming blue-teal */
+    --primary: 186 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 13% 91%;
+    --muted-foreground: 220 8% 45%;
+
+    --accent: 186 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 95%;
+    --ring: 186 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar for navigation */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 13% 15%;
+    --sidebar-primary: 186 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 95%;
+    --sidebar-accent-foreground: 186 70% 50%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 186 70% 50%;
+
+    /* Wellness specific colors */
+    --wellness-50: 186 100% 96%;
+    --wellness-100: 186 86% 92%;
+    --wellness-200: 186 75% 84%;
+    --wellness-300: 186 70% 70%;
+    --wellness-400: 186 70% 60%;
+    --wellness-500: 186 70% 50%;
+    --wellness-600: 186 75% 42%;
+    --wellness-700: 186 80% 32%;
+    --wellness-800: 186 85% 22%;
+    --wellness-900: 186 90% 12%;
+
+    /* Emotion mood colors */
+    --calm: 186 70% 50%;
+    --energize: 48 95% 62%;
+    --focus: 280 60% 55%;
+    --crisis: 0 84% 60%;
+  }
+
+  .dark {
+    --background: 220 13% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 13% 18%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 13% 18%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 186 70% 50%;
+    --primary-foreground: 220 13% 12%;
+
+    --secondary: 280 60% 55%;
+    --secondary-foreground: 220 13% 12%;
+
+    --muted: 220 13% 25%;
+    --muted-foreground: 220 8% 65%;
+
+    --accent: 186 70% 50%;
+    --accent-foreground: 220 13% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 13% 12%;
+
+    --border: 220 13% 25%;
+    --input: 220 13% 20%;
+    --ring: 186 70% 50%;
+
+    --sidebar-background: 220 13% 15%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 186 70% 50%;
+    --sidebar-primary-foreground: 220 13% 12%;
+    --sidebar-accent: 220 13% 25%;
+    --sidebar-accent-foreground: 186 70% 50%;
+    --sidebar-border: 220 13% 22%;
+    --sidebar-ring: 186 70% 50%;
+
+    /* Dark mode wellness colors */
+    --wellness-50: 186 100% 20%;
+    --wellness-100: 186 86% 25%;
+    --wellness-200: 186 75% 30%;
+    --wellness-300: 186 70% 40%;
+    --wellness-400: 186 70% 50%;
+    --wellness-500: 186 70% 55%;
+    --wellness-600: 186 75% 65%;
+    --wellness-700: 186 80% 75%;
+    --wellness-800: 186 85% 85%;
+    --wellness-900: 186 90% 92%;
+
+    --calm: 186 70% 50%;
+    --energize: 48 95% 55%;
+    --focus: 280 60% 60%;
+    --crisis: 0 84% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
