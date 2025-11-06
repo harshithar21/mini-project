@@ -340,10 +340,10 @@ export default function Welcome() {
       <footer className="border-t border-border/40 bg-card text-center py-10 text-sm text-muted-foreground">
         <div className="container mx-auto px-4">
           <p className="mb-3 font-medium">
-            MindCare © 2024. Your mental health matters.
+            MindCare © 2025. Your mental health matters.
           </p>
           <p className="text-red-600 font-bold mb-4">
-            🆘 In crisis? AASRA Helpline: +91 9820466726 (24/7)
+            🆘 In crisis? Helpline: +91 8296854989 (24/7)
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-xs">
             <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>

@@ -4,7 +4,17 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, Lock, User, ArrowRight, Loader2, CheckCircle, AlertCircle, Eye, EyeOff } from "lucide-react";
+import {
+  Mail,
+  Lock,
+  User,
+  ArrowRight,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -17,17 +27,6 @@ export default function Signup() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-
-  const passwordRequirements = [
-    { text: "At least 8 characters", met: password.length >= 8 },
-    { text: "Uppercase letter", met: /[A-Z]/.test(password) },
-    { text: "Lowercase letter", met: /[a-z]/.test(password) },
-    { text: "Number", met: /[0-9]/.test(password) },
-  ];
-
-  const allRequirementsMet = passwordRequirements.every((req) => req.met);
-  const passwordsMatch = password === confirmPassword && password.length > 0;
-  const isFormValid = name && email && allRequirementsMet && passwordsMatch;
 
   const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -51,31 +50,30 @@ export default function Signup() {
       return;
     }
 
-    if (!allRequirementsMet) {
-      setError("Password does not meet all requirements");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters");
       return;
     }
 
     setIsLoading(true);
 
     try {
-      // ✅ Removed emailRedirectTo to allow auto-login after signup
-      const { data, error } = await supabase.auth.signUp({
+      const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: { name },
+          emailRedirectTo: window.location.origin + "/chat",
         },
       });
 
-      if (error) throw new Error(error.message);
+      if (error) throw error;
 
       setSuccess("✅ Account created successfully! Redirecting...");
-      setTimeout(() => {
-        navigate("/chat");
-      }, 1200);
+      setTimeout(() => navigate("/chat"), 1200);
     } catch (err: any) {
       setError("Failed to create account: " + err.message);
+    } finally {
       setIsLoading(false);
     }
   };
@@ -90,10 +88,14 @@ export default function Signup() {
         provider: "google",
         options: {
           redirectTo: window.location.origin + "/chat",
+          queryParams: {
+            access_type: "offline",
+            prompt: "select_account",
+          },
         },
       });
 
-      if (error) throw new Error(error.message);
+      if (error) throw error;
     } catch (err: any) {
       console.error("Google signup failed:", err.message);
       setError("Google signup failed: " + err.message);
@@ -108,7 +110,9 @@ export default function Signup() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-wellness-600 shadow-md">
             <span className="text-lg font-bold text-white">💙</span>
           </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-wellness-600 bg-clip-text text-transparent">MindCare</span>
+          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-wellness-600 bg-clip-text text-transparent">
+            MindCare
+          </span>
         </Link>
 
         <div className="bg-card rounded-3xl shadow-xl border border-border/50 p-8 backdrop-blur">
@@ -176,135 +180,108 @@ export default function Signup() {
               <div className="w-full border-t border-border/50"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="bg-card px-3 text-muted-foreground font-medium">Or register with email</span>
+              <span className="bg-card px-3 text-muted-foreground font-medium">
+                Or sign up with email
+              </span>
             </div>
           </div>
 
           <form onSubmit={handleSignup} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="name" className="text-foreground font-semibold">
+              <Label htmlFor="name" className="font-semibold text-foreground">
                 Full Name
               </Label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                <User className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="name"
                   type="text"
-                  placeholder="John Doe"
+                  placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="pl-10 h-12 text-base bg-muted/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary/20"
+                  className="pl-10 h-12 bg-muted/50 border-border/50"
                   disabled={isLoading}
-                  required
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground font-semibold">
+              <Label htmlFor="email" className="font-semibold text-foreground">
                 Email Address
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                <Mail className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="pl-10 h-12 text-base bg-muted/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary/20"
+                  className="pl-10 h-12 bg-muted/50 border-border/50"
                   disabled={isLoading}
-                  required
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-foreground font-semibold">
+              <Label htmlFor="password" className="font-semibold text-foreground">
                 Password
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                <Lock className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10 h-12 text-base bg-muted/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary/20"
+                  className="pl-10 pr-10 h-12 bg-muted/50 border-border/50"
                   disabled={isLoading}
-                  required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
-
-              <div className="space-y-2 mt-4 p-4 bg-muted/30 rounded-lg border border-border/50">
-                {passwordRequirements.map((req, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs transition-colors">
-                    <div className={`h-4 w-4 rounded-full flex items-center justify-center ${req.met ? "bg-green-100" : "bg-muted"}`}>
-                      {req.met && <CheckCircle className="h-3 w-3 text-green-600" />}
-                    </div>
-                    <span className={req.met ? "text-green-700 font-medium" : "text-muted-foreground"}>
-                      {req.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword" className="text-foreground font-semibold">
+              <Label htmlFor="confirmPassword" className="font-semibold text-foreground">
                 Confirm Password
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+                <Lock className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="pl-10 pr-10 h-12 text-base bg-muted/50 border-border/50 focus:border-primary focus:ring-1 focus:ring-primary/20"
+                  className="pl-10 pr-10 h-12 bg-muted/50 border-border/50"
                   disabled={isLoading}
-                  required
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 >
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
-              {confirmPassword && !passwordsMatch && (
-                <p className="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
-                  <AlertCircle className="h-3 w-3" />
-                  Passwords don't match
-                </p>
-              )}
-              {passwordsMatch && (
-                <p className="text-xs text-green-600 font-medium flex items-center gap-1 mt-1">
-                  <CheckCircle className="h-3 w-3" />
-                  Passwords match!
-                </p>
-              )}
             </div>
 
             <Button
               type="submit"
-              disabled={isLoading || !isFormValid || !!success}
-              className="w-full h-12 bg-primary hover:bg-wellness-600 text-primary-foreground gap-2 font-semibold text-base shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={isLoading}
+              className="w-full h-12 bg-primary hover:bg-wellness-600 text-primary-foreground gap-2 font-semibold text-base"
             >
               {isLoading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Creating account...
+                  Creating Account...
                 </>
               ) : (
                 <>
@@ -316,20 +293,17 @@ export default function Signup() {
           </form>
 
           <div className="mt-6 text-center text-sm">
-            <span className="text-muted-foreground">Already have an account? </span>
-            <Link to="/login" className="text-primary hover:text-wellness-600 font-semibold transition-colors">
+            <span className="text-muted-foreground">
+              Already have an account?{" "}
+            </span>
+            <Link
+              to="/login"
+              className="text-primary hover:text-wellness-600 font-semibold transition-colors"
+            >
               Sign in
             </Link>
           </div>
         </div>
-
-        <p className="text-center text-xs text-muted-foreground mt-8 leading-relaxed">
-          By creating an account, you agree to our
-          <br />
-          <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
-          {" and "}
-          <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-        </p>
       </div>
     </div>
   );

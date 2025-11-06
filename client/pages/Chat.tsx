@@ -396,11 +396,11 @@ export default function Chat() {
                 <div className="space-y-2">
                   <div>
                     <p className="text-xs text-muted-foreground">AASRA (India)</p>
-                    <p className="text-xl font-bold text-red-600">+91 9820466726</p>
+                    <p className="text-xl font-bold text-red-600">+91 8296854989</p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">iCall (India)</p>
-                    <p className="text-xl font-bold text-red-600">9152987821</p>
+                    <p className="text-xl font-bold text-red-600">8296854989</p>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground font-semibold">

@@ -61,17 +61,20 @@ export default function Login() {
     }
   };
 
-  // ✅ Real Supabase Google OAuth Login
   const handleGoogleLogin = async () => {
     setIsLoading(true);
     setError("");
     setSuccess("");
 
     try {
-      const { data, error } = await supabase.auth.signInWithOAuth({
+      const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
           redirectTo: window.location.origin + "/chat",
+          queryParams: {
+            access_type: "offline",
+            prompt: "select_account",
+          },
         },
       });
 
@@ -86,7 +89,6 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/10 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-2 justify-center mb-10">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-wellness-600 shadow-md">
             <span className="text-lg font-bold text-white">💙</span>
@@ -96,7 +98,6 @@ export default function Login() {
           </span>
         </Link>
 
-        {/* Card */}
         <div className="bg-card rounded-3xl shadow-xl border border-border/50 p-8 backdrop-blur">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-foreground mb-2">
@@ -107,7 +108,6 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Success message */}
           {success && (
             <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl flex gap-3">
               <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
@@ -115,7 +115,6 @@ export default function Login() {
             </div>
           )}
 
-          {/* Error message */}
           {error && (
             <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex gap-3">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
@@ -123,7 +122,6 @@ export default function Login() {
             </div>
           )}
 
-          {/* Google Login */}
           <Button
             onClick={handleGoogleLogin}
             disabled={isLoading}
@@ -160,7 +158,6 @@ export default function Login() {
             )}
           </Button>
 
-          {/* Divider */}
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-border/50"></div>
@@ -172,7 +169,6 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Email Login */}
           <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="email" className="text-foreground font-semibold">
@@ -193,10 +189,7 @@ export default function Login() {
             </div>
 
             <div className="space-y-2">
-              <Label
-                htmlFor="password"
-                className="text-foreground font-semibold"
-              >
+              <Label htmlFor="password" className="text-foreground font-semibold">
                 Password
               </Label>
               <div className="relative">
@@ -215,11 +208,7 @@ export default function Login() {
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
@@ -243,15 +232,9 @@ export default function Login() {
             </Button>
           </form>
 
-          {/* Sign Up Link */}
           <div className="mt-6 text-center text-sm">
-            <span className="text-muted-foreground">
-              Don’t have an account?{" "}
-            </span>
-            <Link
-              to="/signup"
-              className="text-primary hover:text-wellness-600 font-semibold transition-colors"
-            >
+            <span className="text-muted-foreground">Don’t have an account? </span>
+            <Link to="/signup" className="text-primary hover:text-wellness-600 font-semibold transition-colors">
               Create one
             </Link>
           </div>
