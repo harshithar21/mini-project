@@ -1,23 +1,22 @@
-import { ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { ReactNode, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LogOut, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { supabase } from "@/lib/supabaseClient"; // ✅ make sure this path is correct
 
 interface LayoutProps {
   children: ReactNode;
   isAuthenticated?: boolean;
-  onLogout?: () => void;
   showNav?: boolean;
 }
 
 export function Layout({
   children,
   isAuthenticated = false,
-  onLogout,
   showNav = true,
 }: LayoutProps) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -32,6 +31,18 @@ export function Layout({
       ? "text-primary border-b-2 border-primary"
       : "text-muted-foreground hover:text-foreground";
 
+  // ✅ Logout function
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut(); // clear session
+      navigate("/");
+      window.scrollTo(0, 0);
+ // redirect to Welcome page
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -39,9 +50,11 @@ export function Layout({
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-wellness-400 to-wellness-600">
-              <span className="text-sm font-bold text-white">💙</span>
-            </div>
+            <img
+              src="/mindcare-logo.jpeg"
+              alt="MindCare Logo"
+              className="h-8 w-8 rounded-md object-cover"
+            />
             <span className="hidden text-xl font-bold text-foreground sm:inline">
               MindCare
             </span>
@@ -78,11 +91,11 @@ export function Layout({
                   )}
                 </button>
 
-                {/* Logout button */}
+                {/* ✅ Working Logout Button */}
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={onLogout}
+                  onClick={handleLogout}
                   className="gap-2"
                 >
                   <LogOut className="h-4 w-4" />
@@ -122,9 +135,9 @@ export function Layout({
       {/* Footer */}
       <footer className="border-t border-border bg-card text-center py-6 text-sm text-muted-foreground">
         <p>
-          MindCare © 2024. Mental health matters.{" "}
+          MindCare © 2025. Mental health matters.{" "}
           <span className="text-crisis">
-            If you're in crisis, call AASRA: +91 9820466726
+            If you're in crisis, call MindCare: +91 8296854989
           </span>
         </p>
       </footer>

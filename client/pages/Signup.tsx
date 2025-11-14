@@ -107,13 +107,16 @@ export default function Signup() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/10 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center gap-2 justify-center mb-10">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-wellness-600 shadow-md">
-            <span className="text-lg font-bold text-white">💙</span>
-          </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-wellness-600 bg-clip-text text-transparent">
-            MindCare
-          </span>
-        </Link>
+  <img
+    src="/mindcare-logo.jpeg"
+    alt="MindCare Logo"
+    className="h-10 w-10 rounded-xl object-cover shadow-md"
+  />
+  <span className="text-2xl font-bold bg-gradient-to-r from-primary to-wellness-600 bg-clip-text text-transparent">
+    MindCare
+  </span>
+</Link>
+
 
         <div className="bg-card rounded-3xl shadow-xl border border-border/50 p-8 backdrop-blur">
           <div className="mb-8">

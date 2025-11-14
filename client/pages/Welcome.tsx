@@ -78,9 +78,12 @@ export default function Welcome() {
       <nav className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-wellness-400 to-primary shadow-md">
-              <span className="text-base font-bold text-white">💙</span>
-            </div>
+            <img
+  src="/mindcare-logo.jpeg"
+  alt="MindCare Logo"
+  className="h-10 w-10 rounded-xl object-cover shadow-md"
+/>
+
             <span className="text-2xl font-bold bg-gradient-to-r from-primary to-wellness-600 bg-clip-text text-transparent">MindCare</span>
           </div>
           <div className="flex gap-3">
@@ -328,7 +331,7 @@ export default function Welcome() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white text-primary-foreground hover:bg-white/10 font-semibold text-base h-13"
+              className="bg-white text-primary hover:bg-gray-100 gap-2 font-semibold text-base h-13 shadow-lg"
             >
               <Link to="/login">Sign In</Link>
             </Button>

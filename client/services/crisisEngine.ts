@@ -48,7 +48,7 @@ const GROUNDING_TECHNIQUES = [
 
 // Emergency helpline numbers (India focus, but can be expanded)
 const HELPLINE_NUMBERS = {
-  AASRA: "+91 9820466726",
+  AASRA: "+91 8296854989",
   ICALL: "+91 9152987821",
   VANDREVALA_FOUNDATION: "+91 9999 77 8888",
   LIFELINE: "1800 200 8332",
@@ -82,7 +82,7 @@ export function detectCrisis(text: string): CrisisDetectionResult {
 
   let emergencyResponse = "";
   if (severity === "crisis") {
-    emergencyResponse = `I hear you. Your feelings are valid and you are strong for sharing this. You deserve safety and care. Please contact AASRA suicide prevention helpline: ${HELPLINE_NUMBERS.AASRA}. You are important.`;
+    emergencyResponse = `I hear you. Your feelings are valid and you are strong for sharing this. You deserve safety and care. Please contact MindCare: ${HELPLINE_NUMBERS.AASRA}. You are important.`;
   } else if (severity === "moderate") {
     emergencyResponse =
       "I hear that you're struggling with difficult feelings. Your well-being matters. Would you like to talk more, or would it help to reach out to someone you trust?";
@@ -129,8 +129,8 @@ export function getHelplineNumbers() {
 export function hasCrisisIndicators(text: string): boolean {
   const lowerText = text.toLowerCase();
   const allIndicators = [
-    ...CRISIS_INDICATORS.highRisk,
-    ...CRISIS_INDICATORS.mediumRisk,
+    ...CRISIS_KEYWORDS,
+    ...MODERATE_KEYWORDS,
   ];
 
   return allIndicators.some((indicator) => lowerText.includes(indicator));
